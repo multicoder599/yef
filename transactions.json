@@ -1,0 +1,24 @@
+[
+  {
+    "ref": "YEF_TEST_1797884950888",
+    "amount": 1,
+    "phone": "254708374149",
+    "status": "pending",
+    "description": "YEF · Integration Test",
+    "createdAt": 1797884958034,
+    "checkoutRequestId": "ws_CO_21122026232915391708374149",
+    "receipt": null,
+    "paidAt": null,
+    "provider": "lipaharaka",
+    "channelId": "166",
+    "providerStatus": "accepted",
+    "providerResponse": {
+      "MerchantRequestID": "5b08-4818-89af-91f017a7a3aa254591699",
+      "CheckoutRequestID": "ws_CO_21122026232915391708374149",
+      "ResponseCode": "0",
+      "ResponseDescription": "Success. Request accepted for processing",
+      "CustomerMessage": "Success. Request accepted for processing"
+    },
+    "notified": false
+  }
+]
