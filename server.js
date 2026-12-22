@@ -175,10 +175,10 @@ app.use(express.json({ verify: captureRaw }));
 app.use(express.urlencoded({ extended: false, verify: captureRaw }));
 
 // ==================== CONFIG ====================
-// Lipa Haraka — settles directly to Till 1995576
+// Lipa Haraka — settles directly to the YEF Till (channel from LIPA_CHANNEL_ID)
 const LIPA_API_URL = process.env.LIPA_API_URL || 'https://lipaharakaapis.co.ke/api.php?action=api_stk';
 const LIPA_API_KEY = process.env.LIPA_API_KEY || '';
-const LIPA_CHANNEL_ID = process.env.LIPA_CHANNEL_ID || '166';       // Till 1995576
+const LIPA_CHANNEL_ID = process.env.LIPA_CHANNEL_ID || '173';      // Till 4595704
 const LIPA_CALLBACK_URL = process.env.LIPA_CALLBACK_URL || 'https://api.youthfund.website/api/lipaharaka/webhook';
 const LIPA_CALLBACK_SECRET = process.env.LIPA_CALLBACK_SECRET || ''; // optional HMAC signing key
 

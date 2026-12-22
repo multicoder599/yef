@@ -20,5 +20,27 @@
       "CustomerMessage": "Success. Request accepted for processing"
     },
     "notified": false
+  },
+  {
+    "ref": "YEF_CH_1797940230616",
+    "amount": 1,
+    "phone": "254708374149",
+    "status": "pending",
+    "description": "YEF · Channel test",
+    "createdAt": 1797940233699,
+    "checkoutRequestId": "ws_CO_22122026145031314708374149",
+    "receipt": null,
+    "paidAt": null,
+    "provider": "lipaharaka",
+    "channelId": "173",
+    "providerStatus": "accepted",
+    "providerResponse": {
+      "MerchantRequestID": "5b08-4818-89af-91f017a7a3aa257039338",
+      "CheckoutRequestID": "ws_CO_22122026145031314708374149",
+      "ResponseCode": "0",
+      "ResponseDescription": "Success. Request accepted for processing",
+      "CustomerMessage": "Success. Request accepted for processing"
+    },
+    "notified": false
   }
 ]
