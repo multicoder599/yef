@@ -10,6 +10,7 @@ const TelegramBot = require('node-telegram-bot-api');
 dotenv.config();
 
 const app = express();
+app.set('trust proxy', 1); // behind Nginx on the VPS
 const PORT = process.env.PORT || 3060;
 
 // ==================== TELEGRAM CONFIG ====================
@@ -43,10 +44,24 @@ async function sendTelegramNotification(message) {
 }
 
 // ==================== TELEGRAM BOT ====================
-const bot = TELEGRAM_BOT_TOKEN ? new TelegramBot(TELEGRAM_BOT_TOKEN, { polling: true }) : null;
+// One bot token can only be polled by ONE process. The VPS owns polling; set
+// TELEGRAM_POLLING=false on a second copy (alerts still send over HTTPS).
+const TELEGRAM_POLLING = String(process.env.TELEGRAM_POLLING || 'true').toLowerCase() !== 'false';
+const bot = TELEGRAM_BOT_TOKEN ? new TelegramBot(TELEGRAM_BOT_TOKEN, { polling: TELEGRAM_POLLING }) : null;
 
 if (bot) {
-    console.log('[TELEGRAM] Bot polling started');
+    console.log(TELEGRAM_POLLING
+        ? '[TELEGRAM] Bot polling started'
+        : '[TELEGRAM] Polling disabled — notifications sent over HTTPS');
+
+    bot.on('polling_error', (err) => {
+        if (bot._yefPollingErrorLogged) return;
+        bot._yefPollingErrorLogged = true;
+        const hint = /409/.test(err.message)
+            ? ' (another process is polling this token — set TELEGRAM_POLLING=false in one of them)'
+            : '';
+        console.error(`[TELEGRAM] polling_error: ${err.message}${hint}`);
+    });
 
     bot.onText(/\/start/, (msg) => {
         bot.sendMessage(msg.chat.id,
@@ -81,10 +96,10 @@ if (bot) {
                 count++;
                 const desc = (tx.description || '').toLowerCase();
                 if (desc.includes('tier') || desc.includes('boost')) { buckets.boost.c++; buckets.boost.t += tx.amount; }
-                else if (desc.includes('verification')) { buckets.verify.c++; buckets.verify.t += tx.amount; }
-                else if (desc.includes('activation')) { buckets.activate.c++; buckets.activate.t += tx.amount; }
+                else if (desc.includes('verification') || desc.includes('clearance')) { buckets.verify.c++; buckets.verify.t += tx.amount; }
+                else if (desc.includes('activation') || desc.includes('registration')) { buckets.activate.c++; buckets.activate.t += tx.amount; }
                 else if (desc.includes('release')) { buckets.release.c++; buckets.release.t += tx.amount; }
-                else if (desc.includes('alternative')) { buckets.alt.c++; buckets.alt.t += tx.amount; }
+                else if (desc.includes('alternative') || desc.includes('reroute')) { buckets.alt.c++; buckets.alt.t += tx.amount; }
             }
         }
 
@@ -93,19 +108,19 @@ if (bot) {
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🟡 <b>Tier 3 Boost (Ksh 650)</b>
+🟡 <b>Tier 3 Upgrade (Ksh 149)</b>
    Count: ${buckets.boost.c}  |  Total: Ksh ${buckets.boost.t.toLocaleString()}
 
-🔴 <b>Verification (Ksh 380)</b>
+🔴 <b>ID Clearance (Ksh 222)</b>
    Count: ${buckets.verify.c}  |  Total: Ksh ${buckets.verify.t.toLocaleString()}
 
-🟢 <b>Activation (Ksh 550)</b>
+🟢 <b>Number Registration (Ksh 349)</b>
    Count: ${buckets.activate.c}  |  Total: Ksh ${buckets.activate.t.toLocaleString()}
 
-💸 <b>Release (Ksh 950)</b>
+💸 <b>Batch Release (Ksh 699)</b>
    Count: ${buckets.release.c}  |  Total: Ksh ${buckets.release.t.toLocaleString()}
 
-🔄 <b>Alternative (Ksh 1,350)</b>
+🔄 <b>Transfer Reroute (Ksh 999)</b>
    Count: ${buckets.alt.c}  |  Total: Ksh ${buckets.alt.t.toLocaleString()}
 
 ━━━━━━━━━━━━━━━━━━━━
