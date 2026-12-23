@@ -108,7 +108,7 @@ if (bot) {
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🟡 <b>Tier 3 Upgrade (Ksh 149)</b>
+🟡 <b>Tier 3 Upgrade (Ksh 280)</b>
    Count: ${buckets.boost.c}  |  Total: Ksh ${buckets.boost.t.toLocaleString()}
 
 🔴 <b>ID Clearance (Ksh 222)</b>
